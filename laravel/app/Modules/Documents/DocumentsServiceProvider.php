@@ -29,4 +29,11 @@ final class DocumentsServiceProvider extends ShardServiceProvider
         parent::register();
         $this->app->singleton(DocumentService::class);
     }
+
+    protected function loadLivewireComponents(): void
+    {
+        if (class_exists(\Livewire\Livewire::class)) {
+            \Livewire\Livewire::component('documents.list', \App\Modules\Documents\Livewire\DocumentListPage::class);
+        }
+    }
 }

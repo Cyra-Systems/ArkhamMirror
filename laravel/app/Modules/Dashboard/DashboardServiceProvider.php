@@ -29,4 +29,13 @@ final class DashboardServiceProvider extends ShardServiceProvider
         parent::register();
         $this->app->singleton(DashboardService::class);
     }
+
+    protected function loadLivewireComponents(): void
+    {
+        if (class_exists(\Livewire\Livewire::class)) {
+            \Livewire\Livewire::component('dashboard.home', \App\Modules\Dashboard\Livewire\HomePage::class);
+            \Livewire\Livewire::component('dashboard.dashboard', \App\Modules\Dashboard\Livewire\DashboardPage::class);
+            \Livewire\Livewire::component('dashboard.generic', \App\Modules\Dashboard\Livewire\GenericShardPage::class);
+        }
+    }
 }

@@ -32,4 +32,12 @@ final class AchServiceProvider extends ShardServiceProvider
         $this->app->singleton(MatrixService::class);
         $this->app->singleton(\App\Modules\Ach\Services\AchAiService::class);
     }
+
+    protected function loadLivewireComponents(): void
+    {
+        if (class_exists(\Livewire\Livewire::class)) {
+            \Livewire\Livewire::component('ach.matrix-list', \App\Modules\Ach\Livewire\MatrixListPage::class);
+            \Livewire\Livewire::component('ach.matrix-detail', \App\Modules\Ach\Livewire\MatrixDetailPage::class);
+        }
+    }
 }

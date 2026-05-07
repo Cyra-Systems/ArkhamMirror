@@ -29,4 +29,11 @@ final class SearchServiceProvider extends ShardServiceProvider
         parent::register();
         $this->app->singleton(SearchService::class);
     }
+
+    protected function loadLivewireComponents(): void
+    {
+        if (class_exists(\Livewire\Livewire::class)) {
+            \Livewire\Livewire::component('search.page', \App\Modules\Search\Livewire\SearchPage::class);
+        }
+    }
 }

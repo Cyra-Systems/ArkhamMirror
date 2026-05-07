@@ -29,4 +29,11 @@ final class SettingsServiceProvider extends ShardServiceProvider
         parent::register();
         $this->app->singleton(SettingsService::class);
     }
+
+    protected function loadLivewireComponents(): void
+    {
+        if (class_exists(\Livewire\Livewire::class)) {
+            \Livewire\Livewire::component('settings.page', \App\Modules\Settings\Livewire\SettingsPage::class);
+        }
+    }
 }
