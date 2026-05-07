@@ -1,6 +1,21 @@
 # SHATTERED Startup Guide
 
-Quick reference for starting the SHATTERED development environment.
+Quick reference for starting SHATTERED.
+
+> **NEW:** The Laravel port lives in `laravel/` and is the recommended path
+> going forward. To boot the Laravel stack:
+>
+> ```bash
+> docker compose -f docker-compose.laravel.yml up -d --build
+> docker compose exec app php artisan migrate --force
+> docker compose exec app php artisan db:seed --force
+> open http://localhost:8100/login
+> # default seeded creds: admin@shattered.local / shattered-admin
+> ```
+>
+> See `laravel/README.md` for full details and `PORTING_RECIPE.md` for
+> per-shard status. The Python stack below is preserved for reference
+> and side-by-side parity testing.
 
 ---
 

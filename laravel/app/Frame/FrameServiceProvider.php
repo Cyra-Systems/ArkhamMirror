@@ -7,6 +7,7 @@ namespace App\Frame;
 use App\Frame\Console\ShardInstallCommand;
 use App\Frame\Console\ShardListCommand;
 use App\Frame\Console\ShardManifestCommand;
+use App\Frame\Console\ShardSmokeTestCommand;
 use App\Frame\Console\VectorsReembedCommand;
 use App\Frame\Contracts\EmbeddingProvider;
 use App\Frame\Contracts\EventBus as EventBusContract;
@@ -99,6 +100,7 @@ final class FrameServiceProvider extends ServiceProvider
             ShardListCommand::class,
             ShardInstallCommand::class,
             ShardManifestCommand::class,
+            ShardSmokeTestCommand::class,
             VectorsReembedCommand::class,
         ]);
 
