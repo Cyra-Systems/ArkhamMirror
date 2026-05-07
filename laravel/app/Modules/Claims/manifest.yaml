@@ -1,0 +1,34 @@
+name: claims
+version: 0.1.0
+description: "Claims shard (Laravel port of arkham-shard-claims)"
+api_prefix: /api/claims
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: Analysis
+  order: 20
+  icon: Quote
+  label: Claims
+  route: /claims
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true

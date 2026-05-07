@@ -1,0 +1,34 @@
+name: templates
+version: 0.1.0
+description: "Templates shard (Laravel port of arkham-shard-templates)"
+api_prefix: /api/templates
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: Export
+  order: 10
+  icon: FileCode2
+  label: Templates
+  route: /templates
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true

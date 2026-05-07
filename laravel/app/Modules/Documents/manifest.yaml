@@ -1,0 +1,34 @@
+name: documents
+version: 0.1.0
+description: "Documents shard (Laravel port of arkham-shard-documents)"
+api_prefix: /api/documents
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: Data
+  order: 10
+  icon: FileText
+  label: Documents
+  route: /documents
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true

@@ -1,0 +1,34 @@
+name: search
+version: 0.1.0
+description: "Search shard (Laravel port of arkham-shard-search)"
+api_prefix: /api/search
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: Search
+  order: 10
+  icon: Search
+  label: Search
+  route: /search
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true

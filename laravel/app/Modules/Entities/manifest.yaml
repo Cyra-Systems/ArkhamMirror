@@ -1,0 +1,34 @@
+name: entities
+version: 0.1.0
+description: "Entities shard (Laravel port of arkham-shard-entities)"
+api_prefix: /api/entities
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: Analysis
+  order: 10
+  icon: Users
+  label: Entities
+  route: /entities
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true

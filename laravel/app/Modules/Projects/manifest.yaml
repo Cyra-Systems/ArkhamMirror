@@ -1,0 +1,34 @@
+name: projects
+version: 0.1.0
+description: "Projects shard (Laravel port of arkham-shard-projects)"
+api_prefix: /api/projects
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: System
+  order: 30
+  icon: FolderKanban
+  label: Projects
+  route: /projects
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true

@@ -1,0 +1,34 @@
+name: embed
+version: 0.1.0
+description: "Embed shard (Laravel port of arkham-shard-embed)"
+api_prefix: /api/embed
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: Data
+  order: 40
+  icon: Sparkles
+  label: Embed
+  route: /embed
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true

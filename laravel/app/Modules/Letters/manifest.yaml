@@ -1,0 +1,34 @@
+name: letters
+version: 0.1.0
+description: "Letters shard (Laravel port of arkham-shard-letters)"
+api_prefix: /api/letters
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: Export
+  order: 40
+  icon: Mail
+  label: Letters
+  route: /letters
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true

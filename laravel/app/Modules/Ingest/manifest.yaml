@@ -1,0 +1,34 @@
+name: ingest
+version: 0.1.0
+description: "Ingest shard (Laravel port of arkham-shard-ingest)"
+api_prefix: /api/ingest
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: Data
+  order: 20
+  icon: Upload
+  label: Ingest
+  route: /ingest
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true

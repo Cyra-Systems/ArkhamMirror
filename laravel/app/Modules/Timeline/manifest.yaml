@@ -1,0 +1,34 @@
+name: timeline
+version: 0.1.0
+description: "Timeline shard (Laravel port of arkham-shard-timeline)"
+api_prefix: /api/timeline
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: Visualize
+  order: 20
+  icon: Clock
+  label: Timeline
+  route: /timeline
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true

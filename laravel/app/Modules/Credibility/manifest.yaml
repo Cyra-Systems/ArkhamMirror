@@ -1,0 +1,34 @@
+name: credibility
+version: 0.1.0
+description: "Credibility shard (Laravel port of arkham-shard-credibility)"
+api_prefix: /api/credibility
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: Analysis
+  order: 30
+  icon: BadgeCheck
+  label: Credibility
+  route: /credibility
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true

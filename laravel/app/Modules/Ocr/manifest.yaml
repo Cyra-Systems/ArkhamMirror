@@ -1,0 +1,34 @@
+name: ocr
+version: 0.1.0
+description: "OCR shard (Laravel port of arkham-shard-ocr)"
+api_prefix: /api/ocr
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: Data
+  order: 50
+  icon: ScanText
+  label: OCR
+  route: /ocr
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true

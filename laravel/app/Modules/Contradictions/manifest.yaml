@@ -1,0 +1,34 @@
+name: contradictions
+version: 0.1.0
+description: "Contradictions shard (Laravel port of arkham-shard-contradictions)"
+api_prefix: /api/contradictions
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: Analysis
+  order: 60
+  icon: AlertTriangle
+  label: Contradictions
+  route: /contradictions
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true

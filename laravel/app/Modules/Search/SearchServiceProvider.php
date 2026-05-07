@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Search;
+
+use App\Frame\Support\ShardServiceProvider;
+
+final class SearchServiceProvider extends ShardServiceProvider
+{
+    protected function moduleDir(): string
+    {
+        return __DIR__;
+    }
+
+    protected function shardName(): string
+    {
+        return 'search';
+    }
+
+    protected function shardClass(): string
+    {
+        return SearchShard::class;
+    }
+}

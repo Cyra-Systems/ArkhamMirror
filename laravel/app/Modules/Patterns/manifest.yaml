@@ -1,0 +1,34 @@
+name: patterns
+version: 0.1.0
+description: "Patterns shard (Laravel port of arkham-shard-patterns)"
+api_prefix: /api/patterns
+requires_frame: ">=0.1.0"
+
+navigation:
+  category: Analysis
+  order: 80
+  icon: Layers
+  label: Patterns
+  route: /patterns
+
+dependencies:
+  services:
+    - database
+    - events
+  optional: []
+  shards: []
+
+capabilities: []
+
+events:
+  publishes: []
+  subscribes: []
+
+state:
+  strategy: url
+  url_params: []
+
+ui:
+  has_custom_ui: false
+  id_field: id
+  selectable: true
