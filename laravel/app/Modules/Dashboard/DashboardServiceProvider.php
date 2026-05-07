@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Dashboard;
 
 use App\Frame\Support\ShardServiceProvider;
+use App\Modules\Dashboard\Services\DashboardService;
 
 final class DashboardServiceProvider extends ShardServiceProvider
 {
@@ -21,5 +22,11 @@ final class DashboardServiceProvider extends ShardServiceProvider
     protected function shardClass(): string
     {
         return DashboardShard::class;
+    }
+
+    public function register(): void
+    {
+        parent::register();
+        $this->app->singleton(DashboardService::class);
     }
 }

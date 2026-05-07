@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Modules\Ach;
 
 use App\Frame\Support\ShardServiceProvider;
+use App\Modules\Ach\Services\AchScorer;
+use App\Modules\Ach\Services\MatrixService;
 
 final class AchServiceProvider extends ShardServiceProvider
 {
@@ -21,5 +23,12 @@ final class AchServiceProvider extends ShardServiceProvider
     protected function shardClass(): string
     {
         return AchShard::class;
+    }
+
+    public function register(): void
+    {
+        parent::register();
+        $this->app->singleton(AchScorer::class);
+        $this->app->singleton(MatrixService::class);
     }
 }

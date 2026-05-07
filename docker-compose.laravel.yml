@@ -1,0 +1,159 @@
+# =============================================================================
+# Shattered (Laravel) — production-ish docker compose stack
+# =============================================================================
+# Bring up:           docker compose -f docker-compose.laravel.yml up -d
+# Build assets/vendor: rebuilt automatically by the multi-stage Dockerfile
+# Run migrations:     docker compose exec app php artisan migrate --force
+# =============================================================================
+
+x-php-image: &php-image
+  build:
+    context: .
+    dockerfile: docker/php/Dockerfile
+    args:
+      PHP_VERSION: "8.3"
+      NODE_VERSION: "20"
+
+x-app-env: &app-env
+  env_file:
+    - laravel/.env
+  environment:
+    DB_HOST: postgres
+    DB_PORT: "5432"
+    REDIS_HOST: redis
+    REDIS_PORT: "6379"
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  app:
+    <<: [*php-image, *app-env]
+    container_name: shattered-app
+    restart: unless-stopped
+    expose:
+      - "9000"
+    volumes:
+      - app_storage:/var/www/html/storage
+    networks:
+      - shattered-laravel-net
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    container_name: shattered-web
+    restart: unless-stopped
+    ports:
+      - "8100:80"
+    depends_on:
+      app:
+        condition: service_started
+    networks:
+      - shattered-laravel-net
+
+  postgres:
+    build:
+      context: .
+      dockerfile: docker/postgres/Dockerfile
+    container_name: shattered-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-arkhamdb}
+      POSTGRES_USER: ${POSTGRES_USER:-arkham}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-arkhampass}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    networks:
+      - shattered-laravel-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: shattered-redis
+    restart: unless-stopped
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - redis_data:/data
+      - ./docker/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    expose:
+      - "6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - shattered-laravel-net
+
+  queue-default:
+    <<: [*php-image, *app-env]
+    container_name: shattered-queue-default
+    restart: unless-stopped
+    command: ["php", "artisan", "queue:work", "--queue=default", "--tries=3", "--sleep=1", "--max-time=3600"]
+    volumes:
+      - app_storage:/var/www/html/storage
+    networks:
+      - shattered-laravel-net
+
+  queue-cpu:
+    <<: [*php-image, *app-env]
+    container_name: shattered-queue-cpu
+    restart: unless-stopped
+    command: ["php", "artisan", "queue:work", "--queue=cpu-parse,cpu-embed,ingest", "--tries=3", "--sleep=1", "--max-time=3600"]
+    volumes:
+      - app_storage:/var/www/html/storage
+    networks:
+      - shattered-laravel-net
+
+  queue-llm:
+    <<: [*php-image, *app-env]
+    container_name: shattered-queue-llm
+    restart: unless-stopped
+    command: ["php", "artisan", "queue:work", "--queue=llm,ocr", "--tries=3", "--sleep=1", "--max-time=3600", "--timeout=180"]
+    volumes:
+      - app_storage:/var/www/html/storage
+    networks:
+      - shattered-laravel-net
+
+  queue-export:
+    <<: [*php-image, *app-env]
+    container_name: shattered-queue-export
+    restart: unless-stopped
+    command: ["php", "artisan", "queue:work", "--queue=export", "--tries=3", "--sleep=1", "--max-time=3600", "--timeout=300"]
+    volumes:
+      - app_storage:/var/www/html/storage
+    networks:
+      - shattered-laravel-net
+
+  scheduler:
+    <<: [*php-image, *app-env]
+    container_name: shattered-scheduler
+    restart: unless-stopped
+    command: ["php", "artisan", "schedule:work"]
+    volumes:
+      - app_storage:/var/www/html/storage
+    networks:
+      - shattered-laravel-net
+
+  horizon:
+    <<: [*php-image, *app-env]
+    container_name: shattered-horizon
+    restart: unless-stopped
+    command: ["php", "artisan", "horizon"]
+    volumes:
+      - app_storage:/var/www/html/storage
+    networks:
+      - shattered-laravel-net
+
+volumes:
+  pgdata: {}
+  redis_data: {}
+  app_storage: {}
+
+networks:
+  shattered-laravel-net:
+    driver: bridge

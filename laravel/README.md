@@ -1,66 +1,112 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Shattered — Laravel port
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This is the Laravel 11 port of SHATTERED. It mirrors the architecture of the
+original Python/FastAPI implementation:
 
-## About Laravel
+```
+┌──────────────────────────────────┐
+│         FrameServiceProvider     │   immutable core; binds singletons
+│   (app/Frame/FrameServiceProvider│
+│                .php)             │
+└─────────────┬────────────────────┘
+              │
+              ▼  registers each shard's service provider
+┌──────────────────────────────────┐
+│           ShardManager           │   reads config/shattered.php
+│   (app/Frame/ShardManager.php)   │   ──► registers Module providers
+└──────────────────────────────────┘
+              │
+              ▼  for each enabled shard
+┌──────────────────────────────────┐
+│  app/Modules/{Name}/             │   self-contained module
+│   ├── {Name}ServiceProvider.php  │
+│   ├── {Name}Shard.php            │
+│   ├── manifest.yaml              │
+│   ├── routes/api.php             │
+│   ├── database/migrations/       │
+│   ├── Models/, Services/,        │
+│   │   Http/Controllers/, Livewire/
+│   └── Tests/Unit/, Tests/Feature/│
+└──────────────────────────────────┘
+```
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Quick start (Docker)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+```bash
+# Build images and bring up the full stack:
+docker compose -f docker-compose.laravel.yml up -d --build
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+# Migrate + install all enabled shards:
+docker compose exec app php artisan migrate --force
+docker compose exec app php artisan shard:install --all
 
-## Learning Laravel
+# Verify the API:
+curl http://localhost:8100/api/health
+curl http://localhost:8100/api/shards | jq
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+# Health/readiness probes:
+curl http://localhost:8100/healthz
+curl http://localhost:8100/readyz
+```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+For development with hot-reloading source mount:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+docker compose \
+  -f docker-compose.laravel.yml \
+  -f docker-compose.laravel.override.yml \
+  up
+```
 
-## Laravel Sponsors
+## Local (no Docker) — for tests only
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+cd laravel
+composer install
+cp .env.example .env
+php artisan key:generate
+# Tests use sqlite in-memory by default (phpunit.xml).
+vendor/bin/pest
+```
 
-### Premium Partners
+For real database-backed integration tests you need Postgres + pgvector.
+The repo's CI workflow (`.github/workflows/laravel-ci.yml`) brings these up
+via service containers.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## Configuration
 
-## Contributing
+- `config/shattered.php` — shard registry (mirrors `config/shattered.yaml`),
+  embeddings/LLM/OCR provider config, worker pools, vector collections.
+- `.env.example` — all environment variables documented.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Frame core API
 
-## Code of Conduct
+| Endpoint | Description |
+|---|---|
+| `GET /api/health` | Frame liveness + version |
+| `GET /api/shards` | All loaded shard manifests |
+| `GET /api/frame` | Frame state (version, shard names) |
+| `GET /api/events` | Recent EventBus history |
+| `GET /healthz` | Liveness probe (no dependencies) |
+| `GET /readyz` | Readiness probe (DB + Redis) |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Built-in artisan commands
 
-## Security Vulnerabilities
+```bash
+php artisan shard:list                # List all loaded shards
+php artisan shard:manifest [name]     # Dump a manifest as JSON
+php artisan shard:install --all       # Run all per-shard migrations
+php artisan vectors:reembed <coll>    # Re-embed a vector collection
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Tests
 
-## License
+```bash
+vendor/bin/pest                       # Run full Pest suite
+vendor/bin/pest --filter Dashboard    # Filter by name
+vendor/bin/phpstan analyse            # Static analysis
+vendor/bin/pint --test                # Code style check
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+See [PORTING_RECIPE.md](../PORTING_RECIPE.md) for the recipe to continue
+porting the remaining shards from their Python counterparts.

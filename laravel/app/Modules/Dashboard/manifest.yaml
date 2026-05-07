@@ -1,6 +1,6 @@
 name: dashboard
 version: 0.1.0
-description: "Dashboard shard (Laravel port of arkham-shard-dashboard)"
+description: "Dashboard shard — system health, DB stats, workers, events, LLM config"
 api_prefix: /api/dashboard
 requires_frame: ">=0.1.0"
 
@@ -10,25 +10,54 @@ navigation:
   icon: LayoutDashboard
   label: Dashboard
   route: /dashboard
+  sub_routes:
+    - id: health
+      label: Health
+      route: /dashboard/health
+      icon: Activity
+    - id: llm
+      label: LLM
+      route: /dashboard/llm
+      icon: Cpu
+    - id: database
+      label: Database
+      route: /dashboard/database
+      icon: Database
+    - id: workers
+      label: Workers
+      route: /dashboard/workers
+      icon: HardHat
+    - id: events
+      label: Events
+      route: /dashboard/events
+      icon: Radio
 
 dependencies:
   services:
     - database
     - events
-  optional: []
+    - workers
+  optional:
+    - llm
   shards: []
 
-capabilities: []
+capabilities:
+  - service_health_overview
+  - llm_endpoint_test
+  - database_stats
+  - worker_pool_management
+  - event_log
 
 events:
-  publishes: []
-  subscribes: []
+  publishes:
+    - dashboard.action.executed
+  subscribes:
+    - "*"
 
 state:
   strategy: url
-  url_params: []
+  url_params:
+    - tab
 
 ui:
-  has_custom_ui: false
-  id_field: id
-  selectable: true
+  has_custom_ui: true

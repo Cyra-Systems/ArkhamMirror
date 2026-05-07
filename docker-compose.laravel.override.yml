@@ -1,0 +1,25 @@
+# Dev overrides for the Laravel stack.
+# Applied automatically when running `docker compose up` if both files are
+# present, OR explicitly with `-f docker-compose.laravel.yml -f docker-compose.laravel.override.yml`.
+
+services:
+  app:
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      LOG_LEVEL: debug
+    volumes:
+      - ./laravel:/var/www/html
+      - app_storage:/var/www/html/storage
+
+  web:
+    volumes:
+      - ./laravel/public:/var/www/html/public
+
+  postgres:
+    ports:
+      - "5432:5432"
+
+  redis:
+    ports:
+      - "6379:6379"

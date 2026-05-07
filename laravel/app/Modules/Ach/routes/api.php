@@ -2,7 +2,16 @@
 
 declare(strict_types=1);
 
+use App\Modules\Ach\Http\Controllers\MatrixController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', fn () => response()->json(['status' => 'ok', 'shard' => 'ach']));
-Route::get('/count', fn () => response()->json(['count' => 0]));
+Route::get('/count', [MatrixController::class, 'count']);
+Route::get('/matrices', [MatrixController::class, 'index']);
+Route::post('/matrices', [MatrixController::class, 'store']);
+Route::get('/matrices/{id}', [MatrixController::class, 'show']);
+Route::delete('/matrices/{id}', [MatrixController::class, 'destroy']);
+Route::post('/matrices/{id}/hypotheses', [MatrixController::class, 'addHypothesis']);
+Route::post('/matrices/{id}/evidence', [MatrixController::class, 'addEvidence']);
+Route::put('/matrices/{id}/ratings/{hypothesisId}/{evidenceId}', [MatrixController::class, 'setRating']);
+Route::post('/matrices/{id}/scores', [MatrixController::class, 'calculateScores']);

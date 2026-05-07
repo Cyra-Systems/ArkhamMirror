@@ -1,0 +1,8 @@
+# Performance / capacity tuning hints (production)
+shared_buffers = 256MB
+effective_cache_size = 1GB
+work_mem = 32MB
+maintenance_work_mem = 128MB
+max_connections = 100
+random_page_cost = 1.1
+effective_io_concurrency = 200

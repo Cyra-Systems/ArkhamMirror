@@ -1,6 +1,6 @@
 name: ach
 version: 0.1.0
-description: "ACH shard (Laravel port of arkham-shard-ach)"
+description: "Analysis of Competing Hypotheses (ACH) — matrices, hypotheses, evidence, scoring"
 api_prefix: /api/ach
 requires_frame: ">=0.1.0"
 
@@ -10,25 +10,38 @@ navigation:
   icon: TableProperties
   label: ACH
   route: /ach
+  badge_endpoint: /api/ach/count
+  badge_type: count
 
 dependencies:
   services:
     - database
     - events
-  optional: []
+  optional:
+    - llm
+    - vectors
   shards: []
 
-capabilities: []
+capabilities:
+  - matrix_crud
+  - scoring
+  - diagnosticity
+  - sensitivity_analysis
 
 events:
-  publishes: []
+  publishes:
+    - ach.matrix.created
+    - ach.matrix.updated
+    - ach.matrix.deleted
+    - ach.hypothesis.added
+    - ach.evidence.added
+    - ach.scores.calculated
   subscribes: []
 
 state:
   strategy: url
-  url_params: []
+  url_params:
+    - matrixId
 
 ui:
-  has_custom_ui: false
-  id_field: id
-  selectable: true
+  has_custom_ui: true

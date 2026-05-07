@@ -1,0 +1,20 @@
+includes:
+  - vendor/larastan/larastan/extension.neon
+
+parameters:
+  paths:
+    - app
+    - config
+    - database/migrations
+  level: 5
+  excludePaths:
+    - app/Modules/*/database/migrations/*
+    - app/Modules/*/Tests/*
+    - tests/*
+  ignoreErrors:
+    # The Frame uses dynamic config-driven shard loading
+    - '#Class App\\Modules\\\w+\\\w+ServiceProvider not found#'
+  scanFiles:
+    - app/Frame/Frame.php
+  checkMissingIterableValueType: false
+  reportUnmatchedIgnoredErrors: false

@@ -1,0 +1,23 @@
+# Ephemeral CI test stack.
+# Used by GitHub Actions: brings up minimal services, runs tests, tears down.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg15
+    environment:
+      POSTGRES_DB: arkhamdb_test
+      POSTGRES_USER: arkham
+      POSTGRES_PASSWORD: arkhampass
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "arkham", "-d", "arkhamdb_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
