@@ -1,6 +1,6 @@
 name: ocr
 version: 0.1.0
-description: "OCR shard (Laravel port of arkham-shard-ocr)"
+description: "OCR shard — text extraction from images and PDFs via AWS Textract"
 api_prefix: /api/ocr
 requires_frame: ">=0.1.0"
 
@@ -12,23 +12,13 @@ navigation:
   route: /ocr
 
 dependencies:
-  services:
-    - database
-    - events
+  services: [database, events, storage]
   optional: []
-  shards: []
-
-capabilities: []
 
 events:
-  publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  publishes:
+    - ocr.completed
+    - ocr.failed
 
 ui:
   has_custom_ui: false
-  id_field: id
-  selectable: true

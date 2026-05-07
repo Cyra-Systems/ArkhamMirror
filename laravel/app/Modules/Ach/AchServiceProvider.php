@@ -30,5 +30,6 @@ final class AchServiceProvider extends ShardServiceProvider
         parent::register();
         $this->app->singleton(AchScorer::class);
         $this->app->singleton(MatrixService::class);
+        $this->app->singleton(\App\Modules\Ach\Services\AchAiService::class);
     }
 }

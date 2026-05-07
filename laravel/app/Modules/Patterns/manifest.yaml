@@ -1,6 +1,6 @@
 name: patterns
 version: 0.1.0
-description: "Patterns shard (Laravel port of arkham-shard-patterns)"
+description: "Patterns shard — discover frequency, sequence, cluster, and correlation patterns"
 api_prefix: /api/patterns
 requires_frame: ">=0.1.0"
 
@@ -12,23 +12,13 @@ navigation:
   route: /patterns
 
 dependencies:
-  services:
-    - database
-    - events
-  optional: []
-  shards: []
-
-capabilities: []
+  services: [database, events]
+  optional: [llm, vectors]
 
 events:
-  publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  publishes:
+    - patterns.discovered
 
 ui:
   has_custom_ui: false
-  id_field: id
-  selectable: true
+  list_endpoint: /api/patterns

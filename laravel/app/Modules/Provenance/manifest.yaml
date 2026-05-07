@@ -1,6 +1,6 @@
 name: provenance
 version: 0.1.0
-description: "Provenance shard (Laravel port of arkham-shard-provenance)"
+description: "Provenance shard — lineage and audit trail for derived data"
 api_prefix: /api/provenance
 requires_frame: ">=0.1.0"
 
@@ -10,25 +10,18 @@ navigation:
   icon: GitBranch
   label: Provenance
   route: /provenance
+  badge_endpoint: /api/provenance/count
+  badge_type: count
 
 dependencies:
-  services:
-    - database
-    - events
-  optional: []
-  shards: []
-
-capabilities: []
+  services: [database, events]
 
 events:
-  publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  publishes:
+    - provenance.recorded
+  subscribes:
+    - "*"
 
 ui:
   has_custom_ui: false
-  id_field: id
-  selectable: true
+  list_endpoint: /api/provenance

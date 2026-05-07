@@ -1,6 +1,6 @@
 name: contradictions
 version: 0.1.0
-description: "Contradictions shard (Laravel port of arkham-shard-contradictions)"
+description: "Contradiction detection — track conflicts between claims/evidence"
 api_prefix: /api/contradictions
 requires_frame: ">=0.1.0"
 
@@ -10,25 +10,20 @@ navigation:
   icon: AlertTriangle
   label: Contradictions
   route: /contradictions
+  badge_endpoint: /api/contradictions/count
+  badge_type: count
 
 dependencies:
-  services:
-    - database
-    - events
-  optional: []
-  shards: []
-
-capabilities: []
+  services: [database, events]
+  optional: [llm]
 
 events:
-  publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  publishes:
+    - contradictions.created
+    - contradictions.updated
+  subscribes:
+    - claims.extracted
 
 ui:
   has_custom_ui: false
-  id_field: id
-  selectable: true
+  list_endpoint: /api/contradictions

@@ -1,6 +1,6 @@
 name: timeline
 version: 0.1.0
-description: "Timeline shard (Laravel port of arkham-shard-timeline)"
+description: "Timeline shard — temporal events with category and entity overlays"
 api_prefix: /api/timeline
 requires_frame: ">=0.1.0"
 
@@ -12,23 +12,11 @@ navigation:
   route: /timeline
 
 dependencies:
-  services:
-    - database
-    - events
-  optional: []
-  shards: []
-
-capabilities: []
+  services: [database, events]
 
 events:
-  publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  publishes:
+    - timeline.event.created
 
 ui:
-  has_custom_ui: false
-  id_field: id
-  selectable: true
+  has_custom_ui: true

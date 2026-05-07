@@ -1,6 +1,6 @@
 name: anomalies
 version: 0.1.0
-description: "Anomalies shard (Laravel port of arkham-shard-anomalies)"
+description: "Anomaly detection — outlier and unusual-pattern surfacing"
 api_prefix: /api/anomalies
 requires_frame: ">=0.1.0"
 
@@ -10,25 +10,16 @@ navigation:
   icon: Activity
   label: Anomalies
   route: /anomalies
+  badge_endpoint: /api/anomalies/count
+  badge_type: count
 
 dependencies:
-  services:
-    - database
-    - events
-  optional: []
-  shards: []
-
-capabilities: []
+  services: [database, events]
 
 events:
-  publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  publishes:
+    - anomalies.detected
 
 ui:
   has_custom_ui: false
-  id_field: id
-  selectable: true
+  list_endpoint: /api/anomalies

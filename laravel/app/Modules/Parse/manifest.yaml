@@ -1,6 +1,6 @@
 name: parse
 version: 0.1.0
-description: "Parse shard (Laravel port of arkham-shard-parse)"
+description: "Parse shard — text chunking and pre-processing for embedding/search"
 api_prefix: /api/parse
 requires_frame: ">=0.1.0"
 
@@ -12,23 +12,14 @@ navigation:
   route: /parse
 
 dependencies:
-  services:
-    - database
-    - events
-  optional: []
-  shards: []
-
-capabilities: []
+  services: [database, events]
 
 events:
-  publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  publishes:
+    - parse.completed
+    - parse.failed
+  subscribes:
+    - documents.uploaded
 
 ui:
   has_custom_ui: false
-  id_field: id
-  selectable: true

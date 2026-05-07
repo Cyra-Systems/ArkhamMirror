@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Export;
 
 use App\Frame\Support\ShardServiceProvider;
+use App\Modules\Export\Services\ExportService;
 
 final class ExportServiceProvider extends ShardServiceProvider
 {
@@ -21,5 +22,11 @@ final class ExportServiceProvider extends ShardServiceProvider
     protected function shardClass(): string
     {
         return ExportShard::class;
+    }
+
+    public function register(): void
+    {
+        parent::register();
+        $this->app->singleton(ExportService::class);
     }
 }

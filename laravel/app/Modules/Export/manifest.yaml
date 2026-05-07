@@ -1,6 +1,6 @@
 name: export
 version: 0.1.0
-description: "Export shard (Laravel port of arkham-shard-export)"
+description: "Export shard — render templates to PDF/DOCX/HTML/JSON via background jobs"
 api_prefix: /api/export
 requires_frame: ">=0.1.0"
 
@@ -10,25 +10,17 @@ navigation:
   icon: Download
   label: Export
   route: /export
+  badge_endpoint: /api/export/count
+  badge_type: count
 
 dependencies:
-  services:
-    - database
-    - events
+  services: [database, events, workers, storage]
   optional: []
-  shards: []
-
-capabilities: []
 
 events:
-  publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  publishes:
+    - export.completed
+    - export.failed
 
 ui:
-  has_custom_ui: false
-  id_field: id
-  selectable: true
+  has_custom_ui: true

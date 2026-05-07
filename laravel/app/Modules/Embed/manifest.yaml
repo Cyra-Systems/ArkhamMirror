@@ -1,6 +1,6 @@
 name: embed
 version: 0.1.0
-description: "Embed shard (Laravel port of arkham-shard-embed)"
+description: "Embeddings shard — vector generation, batching, and storage"
 api_prefix: /api/embed
 requires_frame: ">=0.1.0"
 
@@ -12,23 +12,15 @@ navigation:
   route: /embed
 
 dependencies:
-  services:
-    - database
-    - events
-  optional: []
-  shards: []
-
-capabilities: []
+  services: [database, vectors, events]
+  optional: [llm]
 
 events:
-  publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  publishes:
+    - embed.completed
+    - embed.failed
+  subscribes:
+    - parse.completed
 
 ui:
   has_custom_ui: false
-  id_field: id
-  selectable: true

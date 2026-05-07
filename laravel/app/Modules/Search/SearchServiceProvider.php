@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Search;
 
 use App\Frame\Support\ShardServiceProvider;
+use App\Modules\Search\Services\SearchService;
 
 final class SearchServiceProvider extends ShardServiceProvider
 {
@@ -21,5 +22,11 @@ final class SearchServiceProvider extends ShardServiceProvider
     protected function shardClass(): string
     {
         return SearchShard::class;
+    }
+
+    public function register(): void
+    {
+        parent::register();
+        $this->app->singleton(SearchService::class);
     }
 }

@@ -1,6 +1,6 @@
 name: search
 version: 0.1.0
-description: "Search shard (Laravel port of arkham-shard-search)"
+description: "Search shard — semantic (pgvector), full-text, and RAG chat"
 api_prefix: /api/search
 requires_frame: ">=0.1.0"
 
@@ -12,23 +12,12 @@ navigation:
   route: /search
 
 dependencies:
-  services:
-    - database
-    - events
-  optional: []
-  shards: []
-
-capabilities: []
+  services: [database, vectors, llm]
 
 events:
   publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  subscribes:
+    - embed.completed
 
 ui:
-  has_custom_ui: false
-  id_field: id
-  selectable: true
+  has_custom_ui: true

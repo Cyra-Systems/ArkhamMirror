@@ -1,6 +1,6 @@
 name: media-forensics
 version: 0.1.0
-description: "Media Forensics shard (Laravel port of arkham-shard-media-forensics)"
+description: "Reverse image and web search wrappers (TinEye, Google Vision, SerpAPI)"
 api_prefix: /api/media-forensics
 requires_frame: ">=0.1.0"
 
@@ -12,23 +12,11 @@ navigation:
   route: /media-forensics
 
 dependencies:
-  services:
-    - database
-    - events
-  optional: []
-  shards: []
-
-capabilities: []
+  services: [database, events]
 
 events:
-  publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  publishes:
+    - media.search.completed
 
 ui:
-  has_custom_ui: false
-  id_field: id
-  selectable: true
+  has_custom_ui: true

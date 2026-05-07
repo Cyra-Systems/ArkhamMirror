@@ -114,4 +114,24 @@ final class MatrixController extends Controller
             'leading' => $scores[0]['hypothesis_id'] ?? null,
         ]);
     }
+
+    public function devilsAdvocate(string $id, \App\Modules\Ach\Services\AchAiService $ai): JsonResponse
+    {
+        $matrix = Matrix::query()->findOrFail($id);
+        try {
+            return response()->json($ai->devilsAdvocate($matrix));
+        } catch (\Throwable $e) {
+            return response()->json(['error' => $e->getMessage()], 502);
+        }
+    }
+
+    public function suggestHypotheses(\Illuminate\Http\Request $request, string $id, \App\Modules\Ach\Services\AchAiService $ai): JsonResponse
+    {
+        $matrix = Matrix::query()->findOrFail($id);
+        try {
+            return response()->json($ai->suggestHypotheses($matrix, (int) $request->input('count', 3)));
+        } catch (\Throwable $e) {
+            return response()->json(['error' => $e->getMessage()], 502);
+        }
+    }
 }

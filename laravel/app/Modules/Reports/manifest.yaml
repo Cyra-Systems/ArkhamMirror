@@ -1,6 +1,6 @@
 name: reports
 version: 0.1.0
-description: "Reports shard (Laravel port of arkham-shard-reports)"
+description: "Reports shard — structured analytical reports with publish-to-export"
 api_prefix: /api/reports
 requires_frame: ">=0.1.0"
 
@@ -10,25 +10,15 @@ navigation:
   icon: FileSpreadsheet
   label: Reports
   route: /reports
+  badge_endpoint: /api/reports/count
+  badge_type: count
 
 dependencies:
-  services:
-    - database
-    - events
-  optional: []
-  shards: []
-
-capabilities: []
+  services: [database, events]
 
 events:
-  publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  publishes:
+    - reports.published
 
 ui:
-  has_custom_ui: false
-  id_field: id
-  selectable: true
+  has_custom_ui: true

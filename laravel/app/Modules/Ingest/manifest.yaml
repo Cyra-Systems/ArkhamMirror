@@ -1,6 +1,6 @@
 name: ingest
 version: 0.1.0
-description: "Ingest shard (Laravel port of arkham-shard-ingest)"
+description: "Ingest pipeline — upload + queued parse + embed orchestration"
 api_prefix: /api/ingest
 requires_frame: ">=0.1.0"
 
@@ -10,25 +10,19 @@ navigation:
   icon: Upload
   label: Ingest
   route: /ingest
+  badge_endpoint: /api/ingest/count
+  badge_type: count
 
 dependencies:
-  services:
-    - database
-    - events
-  optional: []
-  shards: []
-
-capabilities: []
+  services: [database, events, workers, storage]
 
 events:
-  publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  publishes:
+    - ingest.queued
+    - ingest.skipped
+    - documents.processed
+  subscribes:
+    - documents.uploaded
 
 ui:
-  has_custom_ui: false
-  id_field: id
-  selectable: true
+  has_custom_ui: true
