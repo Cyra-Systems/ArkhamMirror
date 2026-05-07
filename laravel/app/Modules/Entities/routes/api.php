@@ -11,3 +11,4 @@ Route::get('/', [EntityController::class, 'index']);
 Route::post('/', [EntityController::class, 'store']);
 Route::get('/{id}', [EntityController::class, 'show']);
 Route::post('/{id}/merge', [EntityController::class, 'merge']);
+Route::post('/extract', [EntityController::class, 'extract'])->middleware('throttle:llm');

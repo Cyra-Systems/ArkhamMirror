@@ -86,4 +86,24 @@ final class EntityController extends Controller
 
         return response()->json($primary);
     }
+
+    public function extract(Request $request, \App\Modules\Entities\Services\EntityExtractor $extractor): JsonResponse
+    {
+        $data = $request->validate([
+            'text' => 'required|string',
+            'project_id' => 'nullable|uuid',
+            'document_id' => 'nullable|uuid',
+        ]);
+        try {
+            $entities = $extractor->extractFromText(
+                (string) $data['text'],
+                $data['project_id'] ?? null,
+                $data['document_id'] ?? null,
+            );
+
+            return response()->json(['count' => count($entities), 'entities' => $entities]);
+        } catch (\Throwable $e) {
+            return response()->json(['error' => $e->getMessage()], 502);
+        }
+    }
 }

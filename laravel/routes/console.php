@@ -33,3 +33,7 @@ Schedule::call(function () {
         \DB::statement('SELECT arkham_frame.cleanup_rate_limits()');
     }
 })->name('arkham-jobs-cleanup')->hourly();
+
+// Trim event log + export artifacts.
+Schedule::command('events:cleanup --days=30 --keep=1000')->dailyAt('03:30');
+Schedule::command('exports:cleanup --days=30')->weeklyOn(1, '04:00');

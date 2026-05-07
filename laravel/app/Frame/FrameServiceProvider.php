@@ -89,6 +89,7 @@ final class FrameServiceProvider extends ServiceProvider
 
         $this->app->singleton(WorkerService::class, fn ($app) => new WorkerService($app->make(Dispatcher::class)));
         $this->app->singleton(StorageService::class, fn () => new StorageService((string) config('filesystems.default', 'local')));
+        $this->app->singleton(\App\Frame\Services\OpenApiBuilder::class);
 
         // Discover and register shard providers (each may add bindings of its own)
         $this->app->make(ShardManager::class)->registerAll();
@@ -102,6 +103,9 @@ final class FrameServiceProvider extends ServiceProvider
             ShardManifestCommand::class,
             ShardSmokeTestCommand::class,
             VectorsReembedCommand::class,
+            \App\Frame\Console\FrameResetCommand::class,
+            \App\Frame\Console\EventsCleanupCommand::class,
+            \App\Frame\Console\ExportsCleanupCommand::class,
         ]);
 
         $this->registerCoreApi();
@@ -137,7 +141,17 @@ final class FrameServiceProvider extends ServiceProvider
                 Route::post('/auth/logout', [\App\Frame\Http\Controllers\AuthController::class, 'logout']);
                 Route::get('/auth/me', [\App\Frame\Http\Controllers\AuthController::class, 'me']);
             });
+
+            // Workers
+            Route::get('/workers', fn () => response()->json([
+                'pools' => app(\App\Frame\Services\WorkerService::class)->getPoolInfo(),
+                'configured' => (array) config('shattered.worker_pools', []),
+            ]));
         });
+
+        // OpenAPI spec for the entire surface
+        Route::get('/openapi.json', fn () => response()->json(app(\App\Frame\Services\OpenApiBuilder::class)->build()));
+        Route::get('/docs', fn () => view('docs'));
 
         Route::get('/healthz', fn () => response('ok', 200));
         Route::get('/readyz', function () {
