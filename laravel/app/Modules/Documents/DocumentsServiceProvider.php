@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Documents;
 
 use App\Frame\Support\ShardServiceProvider;
+use App\Modules\Documents\Services\DocumentService;
 
 final class DocumentsServiceProvider extends ShardServiceProvider
 {
@@ -21,5 +22,11 @@ final class DocumentsServiceProvider extends ShardServiceProvider
     protected function shardClass(): string
     {
         return DocumentsShard::class;
+    }
+
+    public function register(): void
+    {
+        parent::register();
+        $this->app->singleton(DocumentService::class);
     }
 }

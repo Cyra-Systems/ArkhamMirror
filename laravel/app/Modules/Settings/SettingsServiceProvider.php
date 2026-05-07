@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Settings;
 
 use App\Frame\Support\ShardServiceProvider;
+use App\Modules\Settings\Services\SettingsService;
 
 final class SettingsServiceProvider extends ShardServiceProvider
 {
@@ -21,5 +22,11 @@ final class SettingsServiceProvider extends ShardServiceProvider
     protected function shardClass(): string
     {
         return SettingsShard::class;
+    }
+
+    public function register(): void
+    {
+        parent::register();
+        $this->app->singleton(SettingsService::class);
     }
 }

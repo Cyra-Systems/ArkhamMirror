@@ -45,19 +45,20 @@ recipe below, on a per-shard basis.
 
 | Shard | Python LOC (~) | Status |
 |---|---:|---|
-| dashboard | 5K | ✅ full port (API + service + tests) |
-| ach | 75K | 🟡 core port (models, scoring, CRUD; missing devil's-advocate AI, scenarios, premortem, PDF export) |
-| settings | 4K | 🔲 skeleton |
-| projects | 3K | 🔲 skeleton |
-| documents | 8K | 🔲 skeleton |
+| dashboard | 5K | ✅ full port (API + service + 6 Pest tests) |
+| ach | 75K | 🟡 core port (models, scoring, CRUD, 5 unit tests; missing devil's-advocate AI, scenarios, premortem, PDF export) |
+| settings | 4K | 🟡 CRUD port (model + cached service + tests) |
+| projects | 3K | 🟡 CRUD port (model + controller + events) |
+| documents | 8K | 🟡 core port (sha256 dedup + storage + REST) |
+| templates | 3K | 🟡 CRUD port (model + renderer + 5 unit tests) |
+| entities | 5K | 🟡 CRUD port (model + REST + merge endpoint) |
+| claims | 4K | 🟡 CRUD port (model + REST) |
+| credibility | 4K | 🟡 CRUD port (model + REST) |
 | ingest | 10K | 🔲 skeleton |
 | parse | 22K | 🔲 skeleton |
 | embed | 18K | 🔲 skeleton |
 | ocr | 6K | 🔲 skeleton |
 | search | 20K | 🔲 skeleton |
-| entities | 5K | 🔲 skeleton |
-| claims | 4K | 🔲 skeleton |
-| credibility | 4K | 🔲 skeleton |
 | provenance | 112K | 🔲 skeleton |
 | contradictions | 5K | 🔲 skeleton |
 | anomalies | 4K | 🔲 skeleton |
@@ -66,7 +67,6 @@ recipe below, on a per-shard basis.
 | graph | 21K | 🔲 skeleton |
 | timeline | 30K | 🔲 skeleton |
 | media-forensics | 8K | 🔲 skeleton |
-| templates | 3K | 🔲 skeleton |
 | export | 5K | 🔲 skeleton |
 | reports | 4K | 🔲 skeleton |
 | letters | 3K | 🔲 skeleton |

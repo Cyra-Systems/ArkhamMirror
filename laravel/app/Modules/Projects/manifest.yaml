@@ -1,6 +1,6 @@
 name: projects
 version: 0.1.0
-description: "Projects shard (Laravel port of arkham-shard-projects)"
+description: "Projects shard — group analyses, evidence, and exports under a named project"
 api_prefix: /api/projects
 requires_frame: ">=0.1.0"
 
@@ -10,25 +10,19 @@ navigation:
   icon: FolderKanban
   label: Projects
   route: /projects
+  badge_endpoint: /api/projects/count
+  badge_type: count
 
 dependencies:
-  services:
-    - database
-    - events
-  optional: []
-  shards: []
-
-capabilities: []
+  services: [database, events]
 
 events:
-  publishes: []
-  subscribes: []
-
-state:
-  strategy: url
-  url_params: []
+  publishes:
+    - projects.created
+    - projects.updated
+    - projects.deleted
 
 ui:
   has_custom_ui: false
-  id_field: id
-  selectable: true
+  list_endpoint: /api/projects
+  detail_endpoint: /api/projects/{id}

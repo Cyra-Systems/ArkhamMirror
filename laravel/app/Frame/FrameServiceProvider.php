@@ -127,6 +127,14 @@ final class FrameServiceProvider extends ServiceProvider
 
                 return response()->json(app(EventBusContract::class)->history($type, $source, $limit));
             });
+
+            // Auth
+            Route::post('/auth/login', [\App\Frame\Http\Controllers\AuthController::class, 'login'])
+                ->middleware('throttle:login');
+            Route::middleware(['auth:sanctum'])->group(function () {
+                Route::post('/auth/logout', [\App\Frame\Http\Controllers\AuthController::class, 'logout']);
+                Route::get('/auth/me', [\App\Frame\Http\Controllers\AuthController::class, 'me']);
+            });
         });
 
         Route::get('/healthz', fn () => response('ok', 200));
