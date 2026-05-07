@@ -22,4 +22,11 @@ final class GraphServiceProvider extends ShardServiceProvider
     {
         return GraphShard::class;
     }
+
+    protected function loadLivewireComponents(): void
+    {
+        if (class_exists(\Livewire\Livewire::class)) {
+            \Livewire\Livewire::component('graph.page', \App\Modules\Graph\Livewire\GraphPage::class);
+        }
+    }
 }

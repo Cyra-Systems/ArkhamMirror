@@ -34,8 +34,12 @@ Route::middleware(['auth'])->group(function () {
     // Search
     Route::get('/search', \App\Modules\Search\Livewire\SearchPage::class)->name('search');
 
-    // Generic fallback for any other shard route — uses the same generic list view
+    // Visualizations
+    Route::get('/graph', \App\Modules\Graph\Livewire\GraphPage::class)->name('graph');
+    Route::get('/timeline', \App\Modules\Timeline\Livewire\TimelinePage::class)->name('timeline');
+
+    // Generic fallback for any other shard route
     Route::get('/{shard}', \App\Modules\Dashboard\Livewire\GenericShardPage::class)
-        ->where('shard', 'projects|ingest|parse|embed|ocr|entities|claims|credibility|provenance|contradictions|anomalies|patterns|summary|graph|timeline|media-forensics|templates|export|reports|letters|packets')
+        ->where('shard', 'projects|ingest|parse|embed|ocr|entities|claims|credibility|provenance|contradictions|anomalies|patterns|summary|media-forensics|templates|export|reports|letters|packets')
         ->name('shard.show');
 });

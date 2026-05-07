@@ -22,4 +22,11 @@ final class TimelineServiceProvider extends ShardServiceProvider
     {
         return TimelineShard::class;
     }
+
+    protected function loadLivewireComponents(): void
+    {
+        if (class_exists(\Livewire\Livewire::class)) {
+            \Livewire\Livewire::component('timeline.page', \App\Modules\Timeline\Livewire\TimelinePage::class);
+        }
+    }
 }

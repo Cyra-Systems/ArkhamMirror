@@ -22,4 +22,11 @@ final class PatternsServiceProvider extends ShardServiceProvider
     {
         return PatternsShard::class;
     }
+
+    public function register(): void
+    {
+        parent::register();
+        $this->app->singleton(\App\Modules\Patterns\Services\FrequencyAnalyzer::class);
+        $this->app->singleton(\App\Modules\Patterns\Services\PatternDiscovery::class);
+    }
 }

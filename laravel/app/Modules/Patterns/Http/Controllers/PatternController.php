@@ -55,4 +55,24 @@ final class PatternController extends Controller
 
         return response()->json($p, 201);
     }
+
+    public function discover(Request $request, \App\Modules\Patterns\Services\PatternDiscovery $discovery): JsonResponse
+    {
+        $data = $request->validate([
+            'project_id' => 'nullable|uuid',
+            'limit' => 'nullable|integer|min:1|max:1000',
+            'top' => 'nullable|integer|min:1|max:200',
+        ]);
+        try {
+            $stats = $discovery->discoverFromDocuments(
+                $data['project_id'] ?? null,
+                (int) ($data['limit'] ?? 200),
+                (int) ($data['top'] ?? 50),
+            );
+
+            return response()->json($stats);
+        } catch (\Throwable $e) {
+            return response()->json(['error' => $e->getMessage()], 502);
+        }
+    }
 }

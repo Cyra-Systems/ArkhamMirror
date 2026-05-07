@@ -40,7 +40,7 @@ The Laravel port is now functional end-to-end:
 | Shard | Status | Coverage |
 |---|---|---|
 | dashboard | ✅ done | Service, Controller, 6 endpoints, Livewire (tabs), 6 Pest feature tests |
-| ach | ✅ done | Models, enums, scoring, AI (devil's-advocate + suggest), 11 endpoints, Livewire (list+detail+rating UI), 5 unit tests |
+| ach | ✅ done | Models, enums, scoring, AI (devil's-advocate + suggest), diagnosticity + sensitivity analytics, premortem + scenario-tree models + services (manual + LLM-generated), self-contained PDF report (`/api/ach/matrices/{id}/report.pdf`), 19 endpoints, Livewire (list+detail+rating UI), 8 unit tests |
 | settings | ✅ done | Model, cached service, Controller, Livewire registry |
 | projects | ✅ done | Model, Controller, REST + status |
 | documents | ✅ done | Model, sha256-dedup ingest service, Controller, Livewire (upload+list) |
@@ -56,10 +56,10 @@ The Laravel port is now functional end-to-end:
 | contradictions | ✅ done | Model + REST |
 | anomalies | ✅ done | Model + REST |
 | summary | ✅ done | LLM-backed SummaryService + REST |
-| patterns | ✅ done | Model + REST |
+| patterns | ✅ done | Model + REST + FrequencyAnalyzer (tokenize/frequency/bigrams/co-occurrence with Jaccard) + PatternDiscovery service that scans documents and persists patterns; `/api/patterns/discover` endpoint; 4 unit tests |
 | provenance | ✅ done | LineageEvent model + Controller; auto-subscribes to pipeline events |
-| graph | ✅ done | Node + Edge models with FKs; Cytoscape.js-compatible elements API; neighbors endpoint |
-| timeline | ✅ done | TimelineEvent model with range filter; D3 bridge for visualization |
+| graph | ✅ done | Node + Edge models with FKs; Cytoscape.js-compatible elements API; neighbors endpoint; Livewire GraphPage rendering Cytoscape.js + fcose layout |
+| timeline | ✅ done | TimelineEvent model with range filter; Livewire TimelinePage rendering D3 swimlane chart |
 | media-forensics | ✅ done | TinEye + Google Vision + SerpAPI HTTP wrappers (env-gated, throttle:llm) |
 | export | ✅ done | ExportService (PDF/DOCX/HTML/JSON/MD), RenderExportJob queue worker, /download stream |
 | reports | ✅ done | Structured report → publish-to-export pipeline |
@@ -70,16 +70,13 @@ The Laravel port is now functional end-to-end:
 
 Everything is functional. What's still pruned vs. the original Python:
 
-- The richer Cytoscape layouts (cose-bilkent vs. fcose, edge bundling), D3
-  brushing/zoom and interval trees in Timeline, and the Patterns ML
-  algorithms are intentionally lighter than the Python originals — the
-  scaffolding (route + JS bridge + model) is in place; full algorithm
-  parity can be layered in shard-by-shard.
-- ACH advanced features beyond devil's-advocate + suggest-hypotheses:
-  premortem analysis, scenario trees, diagnosticity & sensitivity matrices,
-  PDF export of an ACH report. The Frame's LLM and Export services are
-  already wired so each is a small additional service class + endpoint.
-- Browser tests via Dusk: only configured, not yet authored.
+- D3 brushing/zoom and interval trees in Timeline, and edge bundling /
+  cose-bilkent in Graph — the JS scaffolding is in place (Cytoscape +
+  fcose, D3 swimlane); richer interactions can be layered in.
+- The ML-grade clustering / sequence-mining algorithms in Patterns —
+  the FrequencyAnalyzer covers frequency / bigram / co-occurrence
+  pattern discovery with persisted Pattern rows; deeper clustering
+  (DBSCAN, HDBSCAN, sequence mining) is a future addition.
 
 ## How to add a feature
 

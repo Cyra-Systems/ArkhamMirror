@@ -134,4 +134,92 @@ final class MatrixController extends Controller
             return response()->json(['error' => $e->getMessage()], 502);
         }
     }
+
+    public function diagnosticity(string $id, \App\Modules\Ach\Services\AchAnalytics $a): JsonResponse
+    {
+        $matrix = Matrix::query()->findOrFail($id);
+
+        return response()->json(['matrix_id' => $id, 'rows' => $a->diagnosticity($matrix)]);
+    }
+
+    public function sensitivity(string $id, \App\Modules\Ach\Services\AchAnalytics $a): JsonResponse
+    {
+        $matrix = Matrix::query()->findOrFail($id);
+
+        return response()->json(['matrix_id' => $id, 'rows' => $a->sensitivity($matrix)]);
+    }
+
+    public function premortems(string $id): JsonResponse
+    {
+        Matrix::query()->findOrFail($id);
+
+        return response()->json(\App\Modules\Ach\Models\Premortem::query()->where('matrix_id', $id)->orderByDesc('updated_at')->get());
+    }
+
+    public function createPremortem(\Illuminate\Http\Request $request, string $id, string $hypothesisId, \App\Modules\Ach\Services\PremortemService $svc): JsonResponse
+    {
+        Matrix::query()->findOrFail($id);
+        $data = $request->validate([
+            'imagined_outcome' => 'required|string',
+            'failure_modes' => 'nullable|array',
+            'rationale' => 'nullable|string',
+            'author' => 'nullable|string',
+        ]);
+
+        return response()->json($svc->create($id, $hypothesisId, $data), 201);
+    }
+
+    public function generatePremortem(string $id, string $hypothesisId, \App\Modules\Ach\Services\PremortemService $svc): JsonResponse
+    {
+        $matrix = Matrix::query()->findOrFail($id);
+        try {
+            return response()->json($svc->generate($matrix, $hypothesisId), 201);
+        } catch (\Throwable $e) {
+            return response()->json(['error' => $e->getMessage()], 502);
+        }
+    }
+
+    public function scenarios(string $id): JsonResponse
+    {
+        Matrix::query()->findOrFail($id);
+
+        return response()->json(\App\Modules\Ach\Models\ScenarioTree::query()->where('matrix_id', $id)->orderByDesc('updated_at')->get());
+    }
+
+    public function createScenario(\Illuminate\Http\Request $request, string $id, \App\Modules\Ach\Services\ScenarioTreeService $svc): JsonResponse
+    {
+        Matrix::query()->findOrFail($id);
+        $data = $request->validate([
+            'root_label' => 'nullable|string',
+            'nodes' => 'required|array|min:1',
+            'metadata' => 'nullable|array',
+        ]);
+
+        return response()->json($svc->create($id, $data), 201);
+    }
+
+    public function generateScenario(\Illuminate\Http\Request $request, string $id, \App\Modules\Ach\Services\ScenarioTreeService $svc): JsonResponse
+    {
+        $matrix = Matrix::query()->findOrFail($id);
+        try {
+            return response()->json($svc->generate(
+                $matrix,
+                (int) $request->input('depth', 2),
+                (int) $request->input('branching', 3),
+            ), 201);
+        } catch (\Throwable $e) {
+            return response()->json(['error' => $e->getMessage()], 502);
+        }
+    }
+
+    public function reportPdf(string $id, \App\Modules\Ach\Services\AchReportService $reports)
+    {
+        $matrix = Matrix::query()->findOrFail($id);
+        $bytes = $reports->pdfBytes($matrix);
+
+        return response($bytes, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="ach-'.$matrix->id.'.pdf"',
+        ]);
+    }
 }

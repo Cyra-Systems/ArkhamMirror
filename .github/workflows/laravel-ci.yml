@@ -133,6 +133,65 @@ jobs:
           ignore-unfixed: true
           exit-code: '1'
 
+  dusk:
+    name: dusk browser tests
+    runs-on: ubuntu-latest
+    needs: test
+    services:
+      postgres:
+        image: pgvector/pgvector:pg15
+        env:
+          POSTGRES_DB: arkhamdb_dusk
+          POSTGRES_USER: arkham
+          POSTGRES_PASSWORD: arkhampass
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U arkham -d arkhamdb_dusk"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: arkhamdb_dusk
+      DB_USERNAME: arkham
+      DB_PASSWORD: arkhampass
+      REDIS_HOST: 127.0.0.1
+      APP_ENV: dusk.local
+      APP_URL: http://127.0.0.1:8000
+      OPENAI_API_KEY: sk-test-placeholder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_pgsql, redis, gd, intl, zip, bcmath
+      - name: Composer install
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Prepare app
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+          php artisan migrate --force
+      - name: Start php server
+        run: php artisan serve --host=127.0.0.1 --port=8000 &
+      - name: Install ChromeDriver
+        run: php artisan dusk:chrome-driver --detect
+      - name: Run Dusk
+        run: php artisan dusk
+      - name: Upload Dusk artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dusk-failure
+          path: |
+            laravel/tests/Browser/screenshots
+            laravel/tests/Browser/console
+
   npm-audit:
     name: npm audit
     runs-on: ubuntu-latest

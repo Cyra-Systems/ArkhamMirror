@@ -31,6 +31,10 @@ final class AchServiceProvider extends ShardServiceProvider
         $this->app->singleton(AchScorer::class);
         $this->app->singleton(MatrixService::class);
         $this->app->singleton(\App\Modules\Ach\Services\AchAiService::class);
+        $this->app->singleton(\App\Modules\Ach\Services\AchAnalytics::class);
+        $this->app->singleton(\App\Modules\Ach\Services\PremortemService::class);
+        $this->app->singleton(\App\Modules\Ach\Services\ScenarioTreeService::class);
+        $this->app->singleton(\App\Modules\Ach\Services\AchReportService::class);
     }
 
     protected function loadLivewireComponents(): void
